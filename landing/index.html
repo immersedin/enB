@@ -7,7 +7,7 @@
 <meta name="description" content="Radius is a terminal app that scores civilian danger from reported combat events (five levels, tracked cities, optional AI assessment) and chats end-to-end over Noise XX, Double Ratchet and a Kademlia DHT. No servers, no accounts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./page.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -32,7 +32,8 @@
 
   <!-- ============ hero: Settled ============ -->
   <section class="hero" id="top">
-    <div class="container hero__grid">
+    <div class="container">
+    <div class="hero__grid">
       <div class="hero__copy" data-reveal>
         <h1>Know your danger level.</h1>
         <p class="lead">Scores civilian danger from reported events; chats end to end, serverless.</p>
@@ -77,6 +78,18 @@
 </pre>
         </figure>
       </div>
+    </div>
+    <figure class="danger-map" data-reveal style="--i:2">
+      <canvas id="mapdots" role="img" aria-label="Dotted world map: each land dot is coloured by danger level, hottest over Eastern Europe and the Middle East"></canvas>
+      <figcaption class="dm-key">
+        <span class="dm-lv"><i class="sw-1"></i>L1</span>
+        <span class="dm-lv"><i class="sw-2"></i>L2</span>
+        <span class="dm-lv"><i class="sw-3"></i>L3</span>
+        <span class="dm-lv"><i class="sw-4"></i>L4</span>
+        <span class="dm-lv"><i class="sw-5"></i>L5</span>
+        <span class="dm-note">Dots are land; colour is the danger level. Illustrative field.</span>
+      </figcaption>
+    </figure>
     </div>
   </section>
 
@@ -382,6 +395,7 @@
 
 <script src="./cloud.js" defer></script>
 <script src="./radar.js" defer></script>
+<script src="./map.js" defer></script>
 <script>
 window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });

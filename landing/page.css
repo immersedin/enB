@@ -1,13 +1,16 @@
-/* Hallmark · shape: Split Studio · genre: modern-minimal · theme: Vantage (by request) · job: try · draw: 31d6b6
- * hero: Settled · nav: slab · footer: mast · imagery: the product, captured live · signature: a swept point cloud of the network behind a real E2EE session · vantage: terrain/steel
- * axes: dark/grotesk-sans/chromatic-lime · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · shape: Split Studio · genre: atmospheric · theme: Terminal (by request) · job: try · draw: 31d6b6
+ * hero: Settled · nav: slab · footer: mast · imagery: the product, captured live · signature: a swept point cloud of the network behind a real E2EE session · terminal: phosphor/mono
+ * axes: dark/mono/chromatic-green · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, any dev tool could claim peer-to-peer; led with the real captured session and the network-as-points idea instead of a stock dashboard */
 /* Hallmark · dismissed 58 · the page count includes captured terminal text inside data-slot figures, which the render tier excludes; prose is well under budget */
+/* Hallmark · restyled Vantage -> Terminal: same shape and signature, tokens re-dealt to the phosphor ramp; point-cloud and radar canvases re-mapped onto the glyph ramp */
 @import url("./tokens.css");
 @import url("./base.css");
 
 :root {
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-mono: "Martian Mono", ui-monospace, monospace;
+  /* canvases draw from the theme's glyph ramp */
+  --point-lo: var(--glyph-1); --point-mid: var(--glyph-4); --point-hi: var(--glyph-6);
   /* captured terminal palette, mapped onto the theme's neutrals */
   --scr-cyan: oklch(80% 0.09 210);
   --scr-yellow: oklch(84% 0.13 95);
@@ -28,8 +31,12 @@
 }
 
 html { scroll-behavior: smooth; }
-body { font-weight: 300; font-variation-settings: "SHRP" 0; }
-h1, h2, h3 { font-variation-settings: "SHRP" 100; }
+body {
+  font-weight: 400;
+  font-stretch: var(--stretch-body);
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3 { font-stretch: var(--stretch-display); font-weight: var(--display-weight); }
 
 ::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); }
 
@@ -53,20 +60,22 @@ h1, h2, h3 { font-variation-settings: "SHRP" 100; }
 }
 .wordmark {
   font-family: var(--font-display); font-weight: 400;
+  font-stretch: var(--stretch-display);
   font-size: var(--text-lg); letter-spacing: -0.02em;
   color: var(--color-ink); text-decoration: none;
   white-space: nowrap;
 }
 .wordmark small {
-  font-weight: 300; color: var(--color-muted);
+  font-weight: 400; color: var(--color-muted);
   font-size: var(--text-sm); margin-left: var(--space-xs);
 }
 .nav__links { margin-left: auto; display: flex; align-items: center; gap: var(--space-lg); }
 .nav__links a:not(.btn) {
-  color: var(--color-ink-2); text-decoration: none;
+  color: var(--color-ink-2); text-decoration: underline dotted;
+  text-underline-offset: 0.18em; text-decoration-thickness: 1px;
   font-size: var(--text-sm);
 }
-.nav__links a:not(.btn):hover { color: var(--color-ink); }
+.nav__links a:not(.btn):hover { color: var(--color-accent); }
 .nav__links a.btn { color: var(--color-accent-ink); }
 .nav__links a.btn--line { color: var(--color-ink); }
 
@@ -74,20 +83,22 @@ h1, h2, h3 { font-variation-settings: "SHRP" 100; }
 .btn {
   display: inline-flex; align-items: center; gap: var(--space-xs);
   min-height: 48px; padding: 0 var(--space-lg);
-  border: 1px solid var(--color-accent);
+  border: var(--rule-hair) solid var(--color-accent);
   border-radius: var(--radius-pill);
   background: var(--color-accent); color: var(--color-accent-ink);
   font: 400 var(--text-md)/1 var(--font-body);
+  font-stretch: var(--stretch-body);
   white-space: nowrap; text-decoration: none; cursor: pointer;
-  transition: background-color var(--dur-short) var(--ease-out),
+  transition: background-color var(--dur-short) steps(1),
+              border-color var(--dur-short) steps(1),
               transform var(--dur-micro) var(--ease-out);
 }
-.btn:hover { background: var(--color-accent-hi); }
+.btn:hover { background: color-mix(in oklab, var(--color-accent) 88%, var(--color-ink)); }
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .btn--line {
   background: transparent; color: var(--color-ink);
-  border-color: var(--color-rule-2);
+  border-color: var(--color-ink-2);
 }
 .btn--line:hover { background: var(--color-paper-3); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
@@ -117,13 +128,35 @@ h1, h2, h3 { font-variation-settings: "SHRP" 100; }
   mask-image: radial-gradient(ellipse 62% 58% at 50% 46%, var(--color-ink) 30%, transparent 78%);
 }
 
+/* dotted danger map: land dots coloured by level */
+.danger-map { margin: var(--space-xl) 0 0; }
+.danger-map canvas {
+  display: block; width: 100%;
+  height: clamp(190px, 22vw, 360px);
+}
+.dm-key {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: var(--space-md); margin-top: var(--space-sm);
+  font-size: var(--text-sm); color: var(--color-muted);
+}
+.dm-lv { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.dm-lv i { width: 9px; height: 9px; display: inline-block; }
+.dm-lv .sw-1 { background: var(--lvl-1); }
+.dm-lv .sw-2 { background: var(--lvl-2); }
+.dm-lv .sw-3 { background: var(--lvl-3); }
+.dm-lv .sw-4 { background: var(--lvl-4); }
+.dm-lv .sw-5 { background: var(--lvl-5); }
+.dm-note { margin-left: auto; }
+
 .shot { position: relative; z-index: var(--z-raised); margin: var(--space-md) var(--space-lg); }
 .shot .scr {
   margin: 0; padding: var(--space-sm) var(--space-md);
   font-family: var(--font-mono);
+  font-stretch: 100%;
   font-size: 8.5px; line-height: 12px;
   color: var(--scr-white);
   background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
   overflow: hidden;
 }
@@ -203,6 +236,7 @@ h1, h2, h3 { font-variation-settings: "SHRP" 100; }
 .radar-fig { margin: var(--space-md) var(--space-lg); }
 .radar-screen {
   background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
   overflow: hidden;
   aspect-ratio: 4 / 3;
@@ -281,7 +315,7 @@ canvas.radar { width: 100%; height: 100%; display: block; }
 footer { padding-block: var(--space-3xl) var(--space-xl); }
 .mast {
   font-family: var(--font-display); font-weight: var(--display-weight);
-  font-variation-settings: "SHRP" 100;
+  font-stretch: var(--stretch-display);
   font-size: clamp(4rem, 14vw, 11rem);
   letter-spacing: var(--tracking-display); line-height: 0.95;
   color: var(--color-ink); margin: 0;
@@ -292,8 +326,12 @@ footer { padding-block: var(--space-3xl) var(--space-xl); }
   margin-top: var(--space-xl); padding-top: var(--space-lg);
   border-top: var(--rule-hair) solid var(--color-rule);
 }
-.foot-links a { color: var(--color-ink-2); text-decoration: none; font-size: var(--text-sm); }
-.foot-links a:hover { color: var(--color-ink); }
+.foot-links a {
+  color: var(--color-ink-2); text-decoration: underline dotted;
+  text-underline-offset: 0.18em; text-decoration-thickness: 1px;
+  font-size: var(--text-sm);
+}
+.foot-links a:hover { color: var(--color-accent); }
 .foot-note {
   margin-top: var(--space-lg); color: var(--color-muted); font-size: var(--text-sm);
 }
@@ -332,4 +370,5 @@ footer { padding-block: var(--space-3xl) var(--space-xl); }
   .close .shot .scr { font-size: 6.8px; line-height: 8.6px; }
   .nav__links a:not(.btn) { display: none; }
   .wordmark small { display: none; }
+  .dm-note { margin-left: 0; }
 }

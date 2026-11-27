@@ -1,5 +1,5 @@
-/* Vantage point cloud: measured points on a blue-black ground.
- * Slow turn, a sweep that lifts what it crosses, a few lime points
+/* Terminal point cloud: measured points on a phosphor ground.
+ * Slow turn, a sweep that lifts what it crosses, a few phosphor points
  * for what was found. Canvas pauses off screen and under reduced motion. */
 (function () {
   const cv = document.getElementById("cloud");

@@ -1,6 +1,57 @@
 [
  {
   "shape": "Split Studio",
+  "theme": "Terminal",
+  "job": "edit",
+  "hero": "Settled + dotted danger map strip",
+  "imagery": "product captured live + generated dot map",
+  "signature": "unchanged",
+  "sections": "hero(+danger-map),danger,protocol,commands,platforms,close,footer",
+  "waived": "",
+  "date": "2026-11-27",
+  "mode": "redesign",
+  "depth": "polish",
+  "entry": "added map.js: 160x80 land bitmap, dots coloured by L1-L5 zones, legend in hero",
+  "prompt": "add dotted map illustration to first section, each dot reflects danger level"
+ },
+ {
+  "shape": "Split Studio",
+  "theme": "Terminal",
+  "job": "try",
+  "hero": "Settled",
+  "imagery": "product captured live",
+  "signature": "danger sky: level-driven rockets, blasts and flashes behind the session",
+  "sections": "hero(danger picker+sky canvas),danger,protocol,commands,platforms,close,footer",
+  "waived": "58 dismissed (captured terminal text excluded by render tier); 26b reflex pre-existing",
+  "date": "2026-11-15",
+  "mode": "build"
+ },
+ {
+  "shape": "Split Studio",
+  "theme": "Terminal (by request)",
+  "axes": "dark/mono/chromatic-green",
+  "hero": "Settled",
+  "nav": "slab",
+  "footer": "mast",
+  "imagery": "the product, captured live",
+  "photos": [],
+  "entry": "try",
+  "fingerprint": "point cloud of the network behind a real E2EE session",
+  "sections": [
+   "protocol table",
+   "command index",
+   "platform rows",
+   "close band"
+  ],
+  "signature": "swept point cloud behind captured TUI",
+  "waived": [],
+  "prompt": "change theme to terminal",
+  "mode": "redesign",
+  "depth": "restyle",
+  "date": "2026-11-15"
+ },
+ {
+  "shape": "Split Studio",
   "theme": "Vantage (by request)",
   "axes": "dark/grotesk-sans/chromatic-lime",
   "hero": "Settled",
